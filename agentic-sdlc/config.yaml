@@ -1,0 +1,11 @@
+project_name: agentic-sdlc
+demo_target: "Todo App with Multi-Agent SDLC"
+jira_project_key: "DEMO"
+github_repo: "aman-sabir/sdlc-demo-target"
+gdrive_folder_id: "REPLACE_WITH_ACTUAL_FOLDER_ID"
+mcp_servers:
+  - google-docs
+  - google-drive
+  - jira
+  - github
+  - browser

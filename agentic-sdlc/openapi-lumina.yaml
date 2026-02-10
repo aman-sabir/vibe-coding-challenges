@@ -1,0 +1,98 @@
+openapi: 3.0.3
+info:
+  title: Lumina Weather API
+  description: API for fetching current weather and 5-day forecasts.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000/api
+paths:
+  /weather:
+    get:
+      summary: Get current weather for a city
+      parameters:
+        - name: city
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: units
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [metric, imperial]
+            default: metric
+      responses:
+        '200':
+          description: Successful retrieval of current weather
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentWeather'
+        '404':
+          description: City not found
+        '500':
+          description: Server error
+  /forecast:
+    get:
+      summary: Get 5-day forecast for a city
+      parameters:
+        - name: city
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: units
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [metric, imperial]
+            default: metric
+      responses:
+        '200':
+          description: Successful retrieval of 5-day forecast
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ForecastEntry'
+        '404':
+          description: City not found
+        '500':
+          description: Server error
+components:
+  schemas:
+    CurrentWeather:
+      type: object
+      properties:
+        city:
+          type: string
+        temp:
+          type: number
+        feelsLike:
+          type: number
+        humidity:
+          type: number
+        windSpeed:
+          type: number
+        condition:
+          type: string
+        iconCode:
+          type: string
+        timestamp:
+          type: string
+    ForecastEntry:
+      type: object
+      properties:
+        date:
+          type: string
+        highTemp:
+          type: number
+        lowTemp:
+          type: number
+        condition:
+          type: string
+        iconCode:
+          type: string
